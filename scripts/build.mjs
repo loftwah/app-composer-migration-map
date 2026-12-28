@@ -1,3 +1,4 @@
+import { tutorial } from "./weekender.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -22,7 +23,7 @@ export function sourceCommit() {
 }
 export function render(source = sourceCommit()) {
   const snapshot = parity();
-  const files = {};
+  const files = tutorial();
   for (const file of assets)
     files["migration-map/" + file] = regular("public/migration-map/" + file);
   const mark = regular("site/mark.svg").toString().trim();

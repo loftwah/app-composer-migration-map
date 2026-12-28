@@ -1,3 +1,4 @@
+import { verifyTutorial, shadow } from "./weekender.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -9,6 +10,7 @@ import {
   account,
   checkout,
   fresh,
+  existing,
   noOverlay,
   origin,
   verifyPackage,
@@ -18,7 +20,8 @@ async function verify(commit) {
   assert(commit, "Verify from a clean checkout");
   const files = render(commit);
   for (const [name, bytes] of Object.entries(files)) {
-    if (name === "_headers") continue;
+    if (name === "_headers" || name === "_redirects" || name === shadow)
+      continue;
     const path = name.replace(/index\.html$/, "").replace(/\.html$/, "");
     const response = await fetch(origin + "/" + path, {
       redirect: "error",
@@ -44,6 +47,13 @@ async function verify(commit) {
     signal: AbortSignal.timeout(15000),
   });
   assert.equal(missing.status, 404);
+  console.log(
+    JSON.stringify({
+      source: commit,
+      observedAt: new Date().toISOString(),
+      tutorial: await verifyTutorial(origin, files),
+    }),
+  );
   console.log("Public bytes, CSP and missing path verified.", commit);
 }
 
@@ -99,11 +109,25 @@ async function release(mode) {
         "Offline packaging passed. The account and public host were not queried.",
       );
     checkout(commit);
-    await fresh(id, token);
+    const update = mode === "--check-update" || mode === "--publish-update";
+    if (update) {
+      assert.match(process.env.MAP_PREVIOUS_COMMIT ?? "", /^[a-f0-9]{40}$/);
+      execFileSync("git", [
+        "merge-base",
+        "--is-ancestor",
+        process.env.MAP_PREVIOUS_COMMIT,
+        commit,
+      ]);
+      await existing(id, token, process.env);
+    } else await fresh(id, token);
     noOverlay();
     verifyPackage(pkg, id, commit);
-    console.log("Fresh target verified", origin, commit);
-    if (mode === "--publish") {
+    console.log(
+      update ? "Reviewed update verified" : "Fresh target verified",
+      origin,
+      commit,
+    );
+    if (mode === "--publish" || mode === "--publish-update") {
       cf(deploy, { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: id });
       for (let i = 0; ; i++) {
         try {
@@ -122,7 +146,14 @@ async function release(mode) {
 const [mode, ...extra] = process.argv.slice(2);
 assert(
   !extra.length &&
-    ["--offline", "--verify", "--dry-run", "--publish"].includes(mode),
+    [
+      "--offline",
+      "--verify",
+      "--check-update",
+      "--publish-update",
+      "--dry-run",
+      "--publish",
+    ].includes(mode),
   "Unknown release option",
 );
 await release(mode);

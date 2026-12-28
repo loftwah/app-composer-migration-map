@@ -1,3 +1,4 @@
+import { moves, controls, prefix } from "./weekender.mjs";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { extname } from "node:path";
@@ -26,13 +27,21 @@ const mime = {
 };
 const server = createServer((req, res) => {
   const path = new URL(req.url, "http://localhost").pathname.slice(1);
+  for (const [from, to, status] of [...moves, ...controls]) {
+    if ("/" + path === prefix + from)
+      return res.writeHead(status, { Location: to }).end();
+  }
   const name =
     path === "migration-example"
       ? path + ".html"
       : !path || path.endsWith("/")
         ? path + "index.html"
         : path;
-  if (name === "_headers" || !Object.hasOwn(files, name))
+  if (
+    name === "_redirects" ||
+    name === "_headers" ||
+    !Object.hasOwn(files, name)
+  )
     return res.writeHead(404).end();
   res.writeHead(200, {
     ...headers,

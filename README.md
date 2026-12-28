@@ -34,3 +34,7 @@ The [handoff guide](docs/migration-map.md) includes a destination inventory you 
 See [contributing and releases](CONTRIBUTING.md) for browser tests, source updates, package checks and release verification. [Accessibility](ACCESSIBILITY.md) describes the test coverage and its limits.
 
 The code and original route mark are available under the [MIT licence](LICENSE).
+
+## Test two old links
+
+The fictional [Weekender exercise](https://app-composer-migration-map.loftwah.workers.dev/weekender-demo/) uses only the dedicated `/weekender-demo/` prefix. Run `pnpm tutorial:check` locally to check the exact status, Location and final content, an unknown translation, the effect of an existing asset, duplicate handling and what happens when Worker code answers first. The extra duplicate and Worker code exist only in throwaway local tests. See the [Workers static asset rules](https://developers.cloudflare.com/workers/static-assets/redirects/) for scope and precedence.
