@@ -1,21 +1,21 @@
 {
   "repo": "loftwah/app-composer",
-  "commit": "50478a2055aa060565edcdc1c2b10dee930eb345",
+  "commit": "e4fe4bf198f4a47dab70af7c6933fe8e2333e7ae",
   "files": {
     "LICENSE": "bd7fbce69ba30d4aa6f984be7b10efecf29b57964888e7ac2aa2926cf0235844",
-    "public/migration-map/index.html": "99ebb29092814c46b4c9dba03fc0219c7040d2dfb34ece885c658f25de9f2044",
+    "public/migration-map/index.html": "9f7fcaa9f9e2bffa8b1bbd1802ea57dc414989cc5c3a58d54ad349b2a128cd23",
     "public/migration-map/map.css": "b28d648978977fcf4b8274c4eacf8eb24535524234b5a9be63e4aa268200d4a4",
-    "public/migration-map/editor.js": "50e4a11eace15658c263df8b287056a7642b920df7dde552215a7aaba630b0f7",
-    "public/migration-map/plan.js": "7e3019f420bb879ee9aa2a41fbd915d3dc5d9ed16aa62046c2c294259b004510",
+    "public/migration-map/editor.js": "44c7a8fe79e86e4ee39f2961bebf3ef4ba146cbcbc19008ef80d2f5bfef35067",
+    "public/migration-map/plan.js": "61744b5848687736f4c73aa8eab4715ed415c801a17e5457499eca37549af2d6",
     "public/migration-map/wxr.mjs": "0353f8e983df37d90f92a7f3c8c308e706896e180d41a6f08d405d8cf5fa4940",
-    "src/miniapps/migration-map/editor.ts": "d199bc5efbb9e84ab05ea04f35191a66e13b103338231a834bab57361a837592",
-    "src/miniapps/migration-map/plan.ts": "086f85db8a7c7fdd79e4d05b34b2f44772e3a1fcab990ee700cc1876eee98923",
+    "src/miniapps/migration-map/editor.ts": "18d373d8b9e5d33061d1bf311468a3bb5dfa0d6a8d8b305ce6d206d2e445b1a8",
+    "src/miniapps/migration-map/plan.ts": "302353c75b3ecf50a8003643c189c69098e2c4f7192622ee4c7d46a75c070c84",
     "src/miniapps/migration-map/wxr.d.mts": "6b3ca700ddeb1ed8795db62ec60a2b07b88d9d57e919cd9d7ae3ab83e9aa92b6",
     "scripts/migration-map.mjs": "be882846a4e367a2936024c8ac5257babbb83cf653378064fd7030b8067efbf6",
-    "scripts/check-migration-export.mjs": "6843797989fec774c8331562b742c56ed11192e21f75ca2ac46248d8ed97e012",
-    "docs/migration-map.md": "5f3922a46422861959fc5ef1c4597946605595476501a03087180336a1adf6bd",
-    "tests/migration-map.test.mjs": "d34835b39cb9c62a1acb66005b459232c4792537a7a52a4792179d7722ddaab1",
-    "tests/migration-map.browser.mjs": "7f777da2078796e18f2df95afcd61e2e01f76bfa30ae5fa4623b45c8236ad659",
+    "scripts/check-migration-export.mjs": "8015a8b9954f770764b45bf3aa360055150b16f5e73d947673c79b1a16b9e644",
+    "docs/migration-map.md": "b0c0af42c8a6c80790c6809a312292953a4e64cd8b5188ac829bbc844f1c374e",
+    "tests/migration-map.test.mjs": "0d5f88132c4fbbf75c36c65847275292d51c76cb535c9de06f7967d8c3e13ee4",
+    "tests/migration-map.browser.mjs": "28152e288582cebfcf6db056fadf1aa7fec108e46c62278de00aa13c1b781aa5",
     "tests/migration-wxr.browser.mjs": "bb6c94a6225425e9cb2c20375dfe3fa47a4ab1364423d5aed53f4554482989cf"
   }
 }
