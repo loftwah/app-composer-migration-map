@@ -1,0 +1,21 @@
+{
+  "repo": "loftwah/app-composer",
+  "commit": "50478a2055aa060565edcdc1c2b10dee930eb345",
+  "files": {
+    "LICENSE": "bd7fbce69ba30d4aa6f984be7b10efecf29b57964888e7ac2aa2926cf0235844",
+    "public/migration-map/index.html": "99ebb29092814c46b4c9dba03fc0219c7040d2dfb34ece885c658f25de9f2044",
+    "public/migration-map/map.css": "b28d648978977fcf4b8274c4eacf8eb24535524234b5a9be63e4aa268200d4a4",
+    "public/migration-map/editor.js": "50e4a11eace15658c263df8b287056a7642b920df7dde552215a7aaba630b0f7",
+    "public/migration-map/plan.js": "7e3019f420bb879ee9aa2a41fbd915d3dc5d9ed16aa62046c2c294259b004510",
+    "public/migration-map/wxr.mjs": "0353f8e983df37d90f92a7f3c8c308e706896e180d41a6f08d405d8cf5fa4940",
+    "src/miniapps/migration-map/editor.ts": "d199bc5efbb9e84ab05ea04f35191a66e13b103338231a834bab57361a837592",
+    "src/miniapps/migration-map/plan.ts": "086f85db8a7c7fdd79e4d05b34b2f44772e3a1fcab990ee700cc1876eee98923",
+    "src/miniapps/migration-map/wxr.d.mts": "6b3ca700ddeb1ed8795db62ec60a2b07b88d9d57e919cd9d7ae3ab83e9aa92b6",
+    "scripts/migration-map.mjs": "be882846a4e367a2936024c8ac5257babbb83cf653378064fd7030b8067efbf6",
+    "scripts/check-migration-export.mjs": "6843797989fec774c8331562b742c56ed11192e21f75ca2ac46248d8ed97e012",
+    "docs/migration-map.md": "5f3922a46422861959fc5ef1c4597946605595476501a03087180336a1adf6bd",
+    "tests/migration-map.test.mjs": "d34835b39cb9c62a1acb66005b459232c4792537a7a52a4792179d7722ddaab1",
+    "tests/migration-map.browser.mjs": "7f777da2078796e18f2df95afcd61e2e01f76bfa30ae5fa4623b45c8236ad659",
+    "tests/migration-wxr.browser.mjs": "bb6c94a6225425e9cb2c20375dfe3fa47a4ab1364423d5aed53f4554482989cf"
+  }
+}
