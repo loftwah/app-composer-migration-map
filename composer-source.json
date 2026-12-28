@@ -1,21 +1,21 @@
 {
   "repo": "loftwah/app-composer",
-  "commit": "f1761fedaa547a9b304a61a1889d7f53c524d0af",
+  "commit": "0fa26d5acb129cb8e3ee4cb3b8e73e7e1649a5c3",
   "files": {
     "LICENSE": "bd7fbce69ba30d4aa6f984be7b10efecf29b57964888e7ac2aa2926cf0235844",
-    "public/migration-map/index.html": "0ee8432566526a0b894a9450ab01efd199dd56dbac23466c240ae17cc189d834",
-    "public/migration-map/map.css": "b28d648978977fcf4b8274c4eacf8eb24535524234b5a9be63e4aa268200d4a4",
-    "public/migration-map/editor.js": "44c7a8fe79e86e4ee39f2961bebf3ef4ba146cbcbc19008ef80d2f5bfef35067",
+    "public/migration-map/index.html": "c57ddee7f46d179f371f4f8e2e9657b833d04482b69cf387292ac6097a351264",
+    "public/migration-map/map.css": "43908f6c130b166831d19115596a4094457c300bcb3e0a0742ef851d859d4899",
+    "public/migration-map/editor.js": "7b80627413a0e84124564b58c677e5c35fd9214db4e79f6932224fb4f6b1bd71",
     "public/migration-map/plan.js": "823bdb5c70f8f22540b3a9e7a1c75e2703c7bdf7e9cee8f69d4be5541d719524",
     "public/migration-map/wxr.mjs": "0353f8e983df37d90f92a7f3c8c308e706896e180d41a6f08d405d8cf5fa4940",
-    "src/miniapps/migration-map/editor.ts": "18d373d8b9e5d33061d1bf311468a3bb5dfa0d6a8d8b305ce6d206d2e445b1a8",
+    "src/miniapps/migration-map/editor.ts": "5fad6a6f3397217e3e3aabf8358ea019c4fe588bbd668c201dffaa2bc2ea21b0",
     "src/miniapps/migration-map/plan.ts": "8eee6a93adfde97e36751f878b24e36b4aa6c0694a046153e929f1e2f0bf81f0",
     "src/miniapps/migration-map/wxr.d.mts": "6b3ca700ddeb1ed8795db62ec60a2b07b88d9d57e919cd9d7ae3ab83e9aa92b6",
     "scripts/migration-map.mjs": "be882846a4e367a2936024c8ac5257babbb83cf653378064fd7030b8067efbf6",
     "scripts/check-migration-export.mjs": "222470a035930f10553b7aba4b3e81f9ac207654fe1ee82441659d562dbc11c1",
     "docs/migration-map.md": "51d5554fe23786237a8f0c3fcccd301955e99a38990ac0764b93fb648f00a821",
     "tests/migration-map.test.mjs": "18f2578ede69c3bb22e09c868f8558c3059b88f5d3f426c93c600abfe33da2f5",
-    "tests/migration-map.browser.mjs": "c1b3c9aec32f68b6f14dfe95222a21b759db89eba1f08eb2a5df97844b4b1a65",
+    "tests/migration-map.browser.mjs": "d2a2132775575efb043c3aa106953582f6f33171f6d872ff81760a746819922e",
     "tests/migration-wxr.browser.mjs": "bb6c94a6225425e9cb2c20375dfe3fa47a4ab1364423d5aed53f4554482989cf"
   }
 }
