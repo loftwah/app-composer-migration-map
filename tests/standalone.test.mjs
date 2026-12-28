@@ -181,3 +181,46 @@ test("an update checks an exact public digest plus the prior single version", as
   ])
     await assert.rejects(run({}, patch));
 });
+
+import { staticExample, staticRules } from "../public/migration-map/plan.js";
+import { tutorialOrigin, verifyTutorial } from "../scripts/weekender.mjs";
+
+test("exact exported pair and controls reject a relative HTTP hop even when HTTPS works", async () => {
+  const files = render(commit);
+  assert.equal(origin, tutorialOrigin);
+  assert.ok(
+    files._redirects.toString().startsWith(staticRules(staticExample())),
+  );
+  const simulate = (relative) => async (url, options) => {
+    const address = new URL(url);
+    assert.equal(address.host, new URL(origin).host);
+    assert.equal(options.redirect, "manual");
+    assert.equal(options.credentials, "omit");
+    const route = files._redirects
+      .toString()
+      .split("\n")
+      .find((line) => line.startsWith(address.pathname + " "));
+    if (route) {
+      const [, target, status = "302"] = route.split(" ");
+      return new Response(null, {
+        status: Number(status),
+        headers: {
+          location:
+            relative && address.protocol === "http:"
+              ? target.slice(origin.length)
+              : target,
+        },
+      });
+    }
+    const page = files[address.pathname.slice(1) + "index.html"];
+    return page
+      ? new Response(page)
+      : new Response(files["weekender-demo/404.html"], { status: 404 });
+  };
+  const checks = await verifyTutorial(origin, files, simulate(false));
+  assert.equal(checks.filter((r) => r.httpChecked).length, 7);
+  await assert.rejects(
+    verifyTutorial(origin, files, simulate(true)),
+    /HTTP must move/,
+  );
+});

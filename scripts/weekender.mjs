@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { regular, digest } from "./files.mjs";
+export const tutorialOrigin =
+  "https://app-composer-migration-map.loftwah.workers.dev";
 export const prefix = "/weekender-demo/";
 const guide = prefix + "weekend-guide/?via=archive";
 const policy = prefix + "about/editorial-policy/?via=archive";
@@ -32,7 +34,12 @@ export function tutorial() {
     [...moves, ...controls]
       .map(
         ([from, to, status]) =>
-          prefix + from + " " + to + (from === "default/" ? "" : " " + status),
+          prefix +
+          from +
+          " " +
+          tutorialOrigin +
+          to +
+          (from === "default/" ? "" : " " + status),
       )
       .join("\n") + "\n";
   assert.equal(
@@ -51,7 +58,7 @@ export function tutorial() {
    .map((line) => `<li><code>${line}</code></li>`)
    .join("")}</ol>
  <h2>Check the evidence</h2><p>Open the Network panel before following a link. Check the first status and Location, then the final page. Check the release record for the exact rule file digest <code>${digest(rules)}</code>. A matching file alone cannot tell you what your browser received.</p>
- <p>This exercise applies to static assets on this host only. Worker code can answer first. Account rules and other hosts need separate checks. Each move replaces the incoming query with <code>?via=archive</code>. A bare destination can carry private parameters forward. Never test a private link.</p>`;
+ <p>This exercise applies to static assets on this host only. Worker code can answer first. Account rules and other hosts need separate checks. Each move points to HTTPS, even when a reader starts on HTTP. Keep the trailing slash. The slashless guide returns 404 and encoded paths can take another hop. Each move replaces the incoming query with <code>?via=archive</code>. A bare destination can carry private parameters forward. Never test a private link.</p>`;
   return {
     _redirects: rules,
     "weekender-demo/404.html": page(
@@ -79,8 +86,8 @@ export function tutorial() {
 }
 
 export async function verifyTutorial(origin, files, request = fetch) {
-  const get = (path) =>
-    request(origin + path, {
+  const get = (path, base = origin) =>
+    request(base + path, {
       credentials: "omit",
       redirect: "manual",
       signal: AbortSignal.timeout(10000),
@@ -96,9 +103,21 @@ export async function verifyTutorial(origin, files, request = fetch) {
     assert.equal(hop.status, status, path);
     const location = hop.headers.get("location");
     assert.ok(
-      location && new URL(location, origin + path).href === origin + to,
+      location && new URL(location, origin + path).href === tutorialOrigin + to,
       "Unexpected location at " + path,
     );
+    const http =
+      origin === tutorialOrigin && from !== "guide/?preview=synthetic";
+    if (http) {
+      const first = await get(path, tutorialOrigin.replace("https:", "http:"));
+      assert.equal(first.status, status, "HTTP " + path);
+      assert.equal(
+        first.headers.get("location"),
+        tutorialOrigin + to,
+        "HTTP must move directly to HTTPS " + path,
+      );
+    }
+    // Compare only the known destination bytes. A local replay never follows a public URL.
     const final = await get(to);
     assert.equal(final.status, 200, to);
     const bytes = Buffer.from(await final.arrayBuffer());
@@ -109,7 +128,8 @@ export async function verifyTutorial(origin, files, request = fetch) {
     receipts.push({
       path,
       status,
-      to,
+      to: tutorialOrigin + to,
+      httpChecked: http,
       final: final.status,
       sha256: digest(bytes),
     });
@@ -118,6 +138,7 @@ export async function verifyTutorial(origin, files, request = fetch) {
     "/_redirects",
     prefix + "fr/missing/",
     prefix + "GuIde/",
+    prefix + "guide",
   ]) {
     const response = await get(path);
     assert.equal(response.status, 404, path);

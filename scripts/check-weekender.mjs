@@ -12,7 +12,7 @@ import { once } from "node:events";
 import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
 import { build, render } from "./build.mjs";
-import { verifyTutorial, prefix } from "./weekender.mjs";
+import { verifyTutorial, prefix, tutorialOrigin } from "./weekender.mjs";
 build();
 const files = render();
 const home = mkdtempSync(join(tmpdir(), "weekender-"));
@@ -106,7 +106,7 @@ try {
     assert.equal(first.status, 301);
     assert.equal(
       first.headers.get("location"),
-      prefix + "weekend-guide/?via=archive",
+      tutorialOrigin + prefix + "weekend-guide/?via=archive",
     );
   });
   await local("code", async (origin) => {
