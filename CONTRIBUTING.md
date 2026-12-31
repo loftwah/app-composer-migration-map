@@ -14,7 +14,7 @@ pnpm browser
 pnpm package:check
 ```
 
-The browser installer is needed only when those browser builds are absent. The tests use a temporary loopback server and synthetic inputs. The package check builds with cf 1.1.0 and its Wrangler adapter, compares the entire output with the expected static files and runs a deployment dry run using a synthetic account and temporary home. No credentials are needed. Local builds mark the source commit as null when the checkout has edits.
+The browser installer is needed only when those browser builds are absent. The tests use a temporary loopback server and synthetic inputs. The package check builds with cf 1.4.0 and its Wrangler adapter, compares the entire output with the expected static files and runs a deployment dry run using a synthetic account and temporary home. No credentials are needed. Local builds mark the source commit as null when the checkout has edits.
 
 ## Update the shared editor
 

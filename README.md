@@ -6,7 +6,7 @@ Open [Migration Map](https://app-composer-migration-map.loftwah.workers.dev/) or
 
 ## Start locally
 
-Use Node 22.24.0 and pnpm 11.23.0. From a fresh clone run
+Use Node 22.24.0 and pnpm 12.31.0. From a fresh clone run
 
 ```sh
 pnpm install --frozen-lockfile
