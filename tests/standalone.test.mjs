@@ -1,6 +1,7 @@
 import { realpathSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import ts from "typescript";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -14,6 +15,34 @@ import {
   repository,
   verifyPackage,
 } from "../scripts/guard.mjs";
+
+test("strict checks reach the editor, plan and distributed WordPress reader", () => {
+  const project = ts.getParsedCommandLineOfConfigFile(
+    resolve("tsconfig.json"),
+    {},
+    {
+      ...ts.sys,
+      onUnRecoverableConfigFileDiagnostic: (d) =>
+        assert.fail(String(d.messageText)),
+    },
+  );
+  assert.deepEqual(project.errors, []);
+  assert(
+    project.options.strict &&
+      project.options.checkJs &&
+      !project.options.noCheck,
+  );
+  for (const file of [
+    "src/miniapps/migration-map/editor.ts",
+    "src/miniapps/migration-map/plan.ts",
+    "public/migration-map/wxr.mjs",
+  ])
+    assert(project.fileNames.includes(resolve(file)), file);
+  const host = ts.createCompilerHost(project.options);
+  const program = ts.createProgram(project.fileNames, project.options, host);
+  const diagnostics = ts.getPreEmitDiagnostics(program);
+  assert.equal(diagnostics.length, 0, ts.formatDiagnostics(diagnostics, host));
+});
 
 const commit = "a".repeat(40);
 test("source hashes, manifest, privacy headers and two equivalent entry points", () => {
